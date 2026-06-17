@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Protein Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+header{
+    background:#111;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#00e676;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#00e676;
+}
+
+.carrito-icono{
+    background:#00c853;
+    padding:10px 18px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero{
+    height:450px;
+    background:
+    linear-gradient(rgba(0,0,0,0.6),
+    rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    color:white;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.hero button{
+    background:#00e676;
+    color:black;
+    border:none;
+    padding:15px 35px;
+    border-radius:40px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform:scale(1.05);
+}
+
+/* ========================= */
+/* LOGIN Y REGISTRO */
+/* ========================= */
+
+.formulario{
+    width:350px;
+    margin:50px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.formulario h2{
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.formulario input{
+    width:100%;
+    padding:14px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:12px;
+}
+
+.formulario button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#111;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.formulario button:hover{
+    background:#00c853;
+}
+
+/* ========================= */
+/* PRODUCTOS */
+/* ========================= */
+
+.titulo{
+    text-align:center;
+    margin:50px 0 20px;
+    font-size:40px;
+}
+
+.productos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    padding:40px;
+}
+
+/* ========================= */
+/* TARJETA */
+/* ========================= */
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+/* ========================= */
+/* CARRUSEL */
+/* ========================= */
+
+.carrusel{
+    position:relative;
+    overflow:hidden;
+    height:280px;
+}
+
+.slides{
+    display:flex;
+    transition:transform 0.5s ease;
+}
+
+.slide{
+    min-width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f1f1f1;
+    overflow:hidden;
+}
+
+.slide img{
+    width:220px;
+    transition:0.4s;
+}
+
+.slide img:hover{
+    transform:scale(1.4);
+}
+
+.prev,
+.next{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    border:none;
+    background:rgba(0,0,0,0.5);
+    color:white;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    cursor:pointer;
+}
+
+.prev{
+    left:10px;
+}
+
+.next{
+    right:10px;
+}
+
+/* ========================= */
+/* INFO PRODUCTO */
+/* ========================= */
+
+.info{
+    padding:20px;
+}
+
+.info h2{
+    margin-bottom:10px;
+}
+
+.info p{
+    color:#666;
+    margin:5px 0;
+}
+
+.precio{
+    font-size:28px;
+    color:#00c853;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.agregar{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#00c853;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.agregar:hover{
+    background:#00e676;
+}
+
+/* ========================= */
+/* CARRITO */
+/* ========================= */
+
+.carrito{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:white;
+    width:300px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.carrito h2{
+    margin-bottom:15px;
+}
+
+.total{
+    font-size:24px;
+    margin-top:15px;
+    color:#00c853;
+    font-weight:bold;
+}
+
+.botones{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.botones button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.sumar{
+    background:#2962ff;
+}
+
+.restar{
+    background:#ff9100;
+}
+
+.quitar{
+    background:#d50000;
+    width:100%;
+    margin-top:10px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    color:white;
+    cursor:pointer;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:30px;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- REGISTRO -->
+<!-- ========================= -->
+
+<div class="formulario" id="registroBox">
+
+    <h2> Crear Cuenta</h2>
+
+    <input type="text"
+    id="nuevoUsuario"
+    placeholder="Crear usuario">
+
+    <input type="password"
+    id="nuevaPassword"
+    placeholder="Crear contraseña">
+
+    <button onclick="registrar()">
+        Registrarse
+    </button>
+
+    <p style="margin-top:15px;text-align:center;">
+        ¿Ya tienes cuenta?
+    </p>
+
+    <button onclick="mostrarLogin()"
+    style="margin-top:10px;background:#00c853;">
+        Iniciar sesión
+    </button>
+
+</div>
+
+<!-- ========================= -->
+<!-- LOGIN -->
+<!-- ========================= -->
+
+<div class="formulario"
+id="loginBox"
+style="display:none;">
+
+    <h2> Iniciar Sesión</h2>
+
+    <input type="text"
+    id="usuario"
+    placeholder="Usuario">
+
+    <input type="password"
+    id="password"
+    placeholder="Contraseña">
+
+    <button onclick="login()">
+        Entrar
+    </button>
+
+    <p style="margin-top:15px;text-align:center;">
+        ¿No tienes cuenta?
+    </p>
+
+    <button onclick="mostrarRegistro()"
+    style="margin-top:10px;background:#00c853;">
+        Registrarse
+    </button>
+
+</div>
+
+<!-- ========================= -->
+<!-- TIENDA -->
+<!-- ========================= -->
+
+<div id="tienda" style="display:none;">
+
+<header>
+
+    <div class="logo">
+         Protein Store
+    </div>
+
+   
+
+    <div class="carrito-icono">
+        🛒 <span id="cantidadHeader">0</span>
+    </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <h1>Mejora tu energía</h1>
+
+        <p>
+            Las mejores barras de proteína
+            para tu entrenamiento
+        </p>
+
+        <button>
+            Comprar ahora
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTOS -->
+
+<h1 class="titulo">
+    Productos Destacados
+</h1>
+
+<section class="productos">
+
+    <!-- PRODUCTO -->
+
+    <div class="card">
+
+        <!-- CARRUSEL -->
+
+        <div class="carrusel">
+
+            <div class="slides" id="slides">
+
+                <div class="slide">
+                    <img src="https://i5.walmartimages.com/asr/426b4dde-5007-4ff6-a541-b48bf34ed650.89fb7e3dc9839f7d2408b08d16e21ffc.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF&format=avif">
+                </div>
+
+                <div class="slide">
+                    <img src="https://i5.walmartimages.com/seo/Pure-Protein-Bars-Chocolate-Deluxe-21g-Protein-1-76-oz-1-Ct_0319f845-5080-48f6-bc00-7c0fbbd060b0.4195da1c7392cf972326ea21ccb01e6f.png">
+                </div>
+
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLniZx_YlPEXxddxZA5_ygNWcJvMl2WpMq9w&s">
+                </div>
+
+            </div>
+
+            <button class="prev"
+            onclick="mover(-1)">
+                ❮
+            </button>
+
+            <button class="next"
+            onclick="mover(1)">
+                ❯
+            </button>
+
+        </div>
+
+        <!-- INFO -->
+
+        <div class="info">
+
+            <h2>Protein Bar Chocolate</h2>
+
+            <p>💪 20g de proteína</p>
+            <p>🍫 Sabor chocolate</p>
+            <p>⚡ Energía saludable</p>
+
+            <div class="precio">
+                $25 MXN
+            </div>
+
+            <button class="agregar"
+            onclick="agregar()">
+
+                Agregar al carrito
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CARRITO -->
+<!-- ========================= -->
+
+<div class="carrito">
+
+    <h2>🛒 Carrito</h2>
+
+    <p>
+        Productos:
+        <span id="cantidad">0</span>
+    </p>
+
+    <div class="botones">
+
+        <button class="sumar"
+        onclick="sumar()">
+            +
+        </button>
+
+        <button class="restar"
+        onclick="restar()">
+            -
+        </button>
+
+    </div>
+
+    <button class="quitar"
+    onclick="quitar()">
+        Vaciar carrito
+    </button>
+
+    <div class="total">
+        Total:
+        $<span id="total">0</span>
+    </div>
+
+</div>
+
+
+<div style="text-align:center; margin:50px 0;">
+    <button onclick="mostrarHistorial()"
+    style="background:#00c853;
+    color:white;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;">
+        Ver Historial de Compras
+    </button>
+</div>
+
+<div id="historialCompras"
+style="display:none; padding:40px; overflow-x:auto;">
+
+    <h1 class="titulo">Historial de Compras</h1>
+
+    <table style="width:100%;
+    background:white;
+    border-collapse:collapse;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    border-radius:20px;
+    overflow:hidden;">
+
+        <thead style="background:#00c853;color:white;">
+            <tr>
+                <th style="padding:15px;">Producto</th>
+                <th style="padding:15px;">Cantidad</th>
+                <th style="padding:15px;">Precio Unitario</th>
+                <th style="padding:15px;">Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td style="padding:15px;">Protein Bar Chocolate</td>
+                <td style="padding:15px;" id="tablaCantidad">0</td>
+                <td style="padding:15px;">$25 MXN</td>
+                <td style="padding:15px;" id="tablaTotal">$0 MXN</td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+        © 2026 Protein Store
+    </p>
+
+</footer>
+
+</div>
+
+<script>
+
+/* ========================= */
+/* MOSTRAR FORMULARIOS */
+/* ========================= */
+
+function mostrarLogin(){
+
+    document.getElementById("registroBox")
+    .style.display = "none";
+
+    document.getElementById("loginBox")
+    .style.display = "block";
+}
+
+function mostrarRegistro(){
+
+    document.getElementById("loginBox")
+    .style.display = "none";
+
+    document.getElementById("registroBox")
+    .style.display = "block";
+}
+
+/* ========================= */
+/* REGISTRO */
+/* ========================= */
+
+function registrar(){
+
+    let usuario =
+    document.getElementById("nuevoUsuario").value;
+
+    let password =
+    document.getElementById("nuevaPassword").value;
+
+    if(usuario === "" || password === ""){
+
+        alert("Completa todos los campos");
+        return;
+    }
+
+    localStorage.setItem("usuario", usuario);
+
+    localStorage.setItem("password", password);
+
+    alert("Cuenta creada correctamente");
+
+    mostrarLogin();
+}
+
+/* ========================= */
+/* LOGIN */
+/* ========================= */
+
+function login(){
+
+    let usuario =
+    document.getElementById("usuario").value;
+
+    let password =
+    document.getElementById("password").value;
+
+    let user =
+    localStorage.getItem("usuario");
+
+    let pass =
+    localStorage.getItem("password");
+
+    if(usuario === user &&
+       password === pass){
+
+        document.getElementById("loginBox")
+        .style.display = "none";
+
+        document.getElementById("tienda")
+        .style.display = "block";
+
+    }else{
+
+        alert("Usuario o contraseña incorrectos");
+    }
+}
+
+/* ========================= */
+/* CARRITO CON LÍMITE */
+/* ========================= */
+
+let precio = 25;
+
+let limite = 20;
+
+let cantidad =
+localStorage.getItem("cantidad") || 0;
+
+function actualizar(){
+
+    document.getElementById("cantidad")
+    .innerText = cantidad;
+
+    document.getElementById("cantidadHeader")
+    .innerText = cantidad;
+
+    document.getElementById("total")
+    .innerText = cantidad * precio;
+
+    const tc=document.getElementById("tablaCantidad");
+    const tt=document.getElementById("tablaTotal");
+    if(tc) tc.innerText=cantidad;
+    if(tt) tt.innerText="$"+(cantidad*precio)+" MXN";
+
+    localStorage.setItem("cantidad",cantidad);
+}
+
+function agregar(){
+
+    if(cantidad < limite){
+
+        cantidad++;
+        actualizar();
+
+    }else{
+
+        alert("⚠️ Solo puedes agregar máximo 20 productos");
+    }
+}
+
+function sumar(){
+
+    if(cantidad < limite){
+
+        cantidad++;
+        actualizar();
+
+    }else{
+
+        alert("⚠️ Límite de 20 productos alcanzado");
+    }
+}
+
+function restar(){
+
+    if(cantidad > 0){
+
+        cantidad--;
+    }
+
+    actualizar();
+}
+
+function quitar(){
+
+    cantidad = 0;
+
+    actualizar();
+}
+
+actualizar();
+
+/* ========================= */
+/* CARRUSEL */
+/* ========================= */
+
+let index = 0;
+
+function mover(direccion){
+
+    const slides =
+    document.getElementById("slides");
+
+    const total =
+    slides.children.length;
+
+    index += direccion;
+
+    if(index < 0){
+
+        index = total - 1;
+    }
+
+    if(index >= total){
+
+        index = 0;
+    }
+
+    slides.style.transform =
+    `translateX(-${index * 100}%)`;
+}
+
+function mostrarHistorial(){
+
+    let historial =
+    document.getElementById("historialCompras");
+
+    if(historial.style.display === "none"){
+
+        historial.style.display = "block";
+
+    }else{
+
+        historial.style.display = "none";
+    }
+}
+
+</script>
+
+
+<!-- CHATBOT -->
+<div id="chatbotBtn" style="position:fixed;left:20px;bottom:20px;width:60px;height:60px;background:#00c853;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:30px;cursor:pointer;z-index:999;">💬</div>
+
+<div id="chatbot" style="display:none;position:fixed;left:20px;bottom:90px;width:300px;background:white;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,0.2);overflow:hidden;z-index:999;">
+<div style="background:#00c853;color:white;padding:15px;font-weight:bold;">Asistente Protein Store</div>
+<div id="chatMensajes" style="height:250px;overflow-y:auto;padding:10px;"></div>
+<div style="display:flex;">
+<input id="chatInput" placeholder="Escribe..." style="flex:1;padding:10px;border:none;outline:none;">
+<button onclick="enviarMensaje()" style="background:#00c853;color:white;border:none;padding:10px 15px;">Enviar</button>
+</div>
+</div>
+
+<script>
+document.getElementById("chatbotBtn").onclick=function(){
+let c=document.getElementById("chatbot");
+c.style.display=(c.style.display==="none"||c.style.display==="")?"block":"none";
+}
+
+function enviarMensaje(){
+let input=document.getElementById("chatInput");
+let mensaje=input.value.trim();
+if(mensaje==="") return;
+
+let chat=document.getElementById("chatMensajes");
+chat.innerHTML += "<p><b>Tú:</b> "+mensaje+"</p>";
+
+let m=mensaje.toLowerCase();
+let r="Lo siento, aún estoy aprendiendo.";
+
+if(m.includes("hola")) r="Hola 👋 ¿En qué puedo ayudarte?";
+else if(m.includes("precio")) r="La barra de proteína cuesta $25 MXN.";
+else if(m.includes("proteina")) r="Cada barra contiene 20g de proteína.";
+else if(m.includes("horario")) r="Atendemos las 24 horas en línea.";
+
+chat.innerHTML += "<p><b>Bot:</b> "+r+"</p>";
+chat.scrollTop=chat.scrollHeight;
+input.value="";
+}
+</script>
+
+</body>
+</html>
